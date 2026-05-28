@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SehatKu – Konsultasi Kesehatan Online Terpercaya</title>
+  <meta name="description" content="SehatKu adalah platform konsultasi kesehatan online yang menghubungkan Anda dengan dokter berpengalaman. Tersedia untuk semua usia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================================
+       CSS VARIABLES & RESET
+    =================================== */
+    :root {
+      --white: #FFFFFF;
+      --bg-secondary: #F7F9FC;
+      --accent: #2A7D6F;
+      --accent-dark: #1f5e54;
+      --accent-light: #e8f4f2;
+      --accent-2: #4BA3C3;
+      --accent-2-light: #e8f4f9;
+      --text-primary: #1A1A2E;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-hover: 0 8px 32px rgba(42,125,111,0.14);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --transition: 0.25s ease;
+      --max-width: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-primary);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===================================
+       UTILITY CLASSES
+    =================================== */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+      min-height: 48px;
+      min-width: 48px;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(42,125,111,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(42,125,111,0.35);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ===================================
+       FADE-IN ANIMATION
+    =================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+
+    /* ===================================
+       NAVBAR
+    =================================== */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+
+    #navbar.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar-links a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .navbar-links a:hover,
+    .navbar-links a.active {
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .navbar-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border-radius: 8px;
+      gap: 5px;
+      transition: background var(--transition);
+    }
+
+    .hamburger:hover { background: var(--bg-secondary); }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .mobile-menu a:hover { color: var(--accent); background: var(--accent-light); }
+
+    .mobile-menu .btn {
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    /* ===================================
+       HERO SECTION
+    =================================== */
+    #hero {
+      background: var(--white);
+      padding: 80px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-bg-shape {
+      position: absolute;
+      top: -60px;
+      right: -120px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(42,125,111,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-bg-shape-2 {
+      position: absolute;
+      bottom: 0;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(75,163,195,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      border: 1px solid rgba(42,125,111,0.2);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Hero Illustration */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-illustration {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .hero-card-float {
+      position: absolute;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-card-float.card-1 {
+      top: 10%;
+      left: -5%;
+      animation-delay: 0s;
+    }
+
+    .hero-card-float.card-2 {
+      bottom: 15%;
+      right: -5%;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .float-text-main {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .float-text-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Hero wave bottom */
+    .hero-wave {
+      margin-top: 80px;
+      line-height: 0;
+    }
+
+    /* ===================================
+       FEATURES SECTION
+    =================================== */
+    #fitur {
+      background: var(--bg-secondary);
+      padding: 88px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(42,125,111,0.1);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon.teal { background: var(--accent-light); }
+    .feature-icon.blue { background: var(--accent-2-light); }
+    .feature-icon.gold { background: #fff8e6; }
+    .feature-icon.rose { background: #fdf0f3; }
+
+    .feature-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ===================================
+       HOW IT WORKS
+    =================================== */
+    #cara-kerja {
+      background: var(--white);
+      padding: 88px 0;
+    }
+
+    .steps-wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps-connector {
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 18px);
+      right: calc(12.5% + 18px);
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent-2));
+      z-index: 0;
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .step-num {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(42,125,111,0.3);
+      flex-shrink: 0;
+    }
+
+    .step-item:nth-child(2) .step-num { background: #3a8fa0; }
+    .step-item:nth-child(3) .step-num { background: var(--accent-2); }
+    .step-item:nth-child(4) .step-num { background: var(--accent); }
+
+    .step-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===================================
+       DOCTORS SECTION
+    =================================== */
+    #dokter {
+      background: var(--bg-secondary);
+      padding: 88px 0;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .doctor-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(42,125,111,0.12);
+    }
+
+    .doctor-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      border: 3px solid var(--accent-light);
+    }
+
+    .doctor-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .doctor-spec {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    .doctor-info {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .doctor-info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .doctor-info-item strong {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .stars {
+      display: flex;
+      gap: 2px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .star { color: #f59e0b; font-size: 0.9rem; }
+    .star.half { opacity: 0.5; }
+
+    .doctor-card .btn {
+      width: 100%;
+      padding: 11px 20px;
+      font-size: 0.88rem;
+    }
+
+    /* ===================================
+       APPOINTMENT FORM
+    =================================== */
+    #janji {
+      background: var(--white);
+      padding: 88px 0;
+    }
+
+    .appointment-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .appointment-info { }
+
+    .appointment-info .section-title { text-align: left; }
+
+    .appointment-benefits {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .benefit-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .benefit-text-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .benefit-text-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Form styles */
+    .appointment-form {
+      background: var(--bg-secondary);
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid var(--border);
+    }
+
+    .form-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--white);
+      transition: var(--transition);
+      outline: none;
+      min-height: 48px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(42,125,111,0.1);
+    }
+
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #e53e3e;
+    }
+
+    .error-msg {
+      font-size: 0.78rem;
+      color: #e53e3e;
+      display: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .form-success-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .form-success-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .form-success-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ===================================
+       ARTICLES SECTION
+    =================================== */
+    #artikel {
+      background: var(--bg-secondary);
+      padding: 88px 0;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .article-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-img-1 { background: linear-gradient(135deg, #d4f0eb 0%, #b8e4dc 100%); }
+    .article-img-2 { background: linear-gradient(135deg, #daeef9 0%, #c2e4f4 100%); }
+    .article-img-3 { background: linear-gradient(135deg, #fde8d8 0%, #fbd5b8 100%); }
+
+    .article-body { padding: 24px; }
+
+    .article-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    .article-tag.blue { background: var(--accent-2-light); color: var(--accent-2); }
+    .article-tag.orange { background: #fff3e0; color: #e67e22; }
+
+    .article-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .article-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .article-card .btn {
+      font-size: 0.85rem;
+      padding: 10px 20px;
+    }
+
+    /* ===================================
+       TESTIMONIALS
+    =================================== */
+    #testimoni {
+      background: var(--white);
+      padding: 88px 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 5rem;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .testimonial-stars { margin-bottom: 16px; }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .author-detail {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===================================
+       FAQ
+    =================================== */
+    #faq {
+      background: var(--bg-secondary);
+      padding: 88px 0;
+    }
+
+    .faq-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+
+    .faq-item:hover { box-shadow: var(--shadow); }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      gap: 16px;
+      min-height: 52px;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--accent);
+      transform: rotate(180deg);
+    }
+
+    .faq-item.open .faq-icon svg path { stroke: white; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding var(--transition);
+      padding: 0 24px;
+    }
+
+    .faq-answer-inner {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      padding-bottom: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ===================================
+       FOOTER
+    =================================== */
+    #footer {
+      background: var(--text-primary);
+      color: rgba(255,255,255,0.85);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .footer-logo .logo-icon {
+      background: var(--accent);
+    }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .social-btn:hover { background: var(--accent); }
+
+    .footer-col-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-contact-icon {
+      width: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ===================================
+       RESPONSIVE
+    =================================== */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .appointment-wrapper { gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-links, .navbar-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .section-title { font-size: 1.8rem; }
+
+      #hero { padding: 48px 0 0; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .hero-title { font-size: 2rem; }
+      .hero-stats { gap: 24px; }
+      .hero-actions .btn { flex: 1; min-width: 0; }
+
+      #fitur, #cara-kerja, #dokter, #janji, #artikel, #testimoni, #faq { padding: 56px 0; }
+      .section-header { margin-bottom: 36px; }
+
+      .features-grid { grid-template-columns: 1fr; }
+
+      .steps-wrapper { grid-template-columns: 1fr; gap: 28px; }
+      .steps-connector { display: none; }
+      .step-item { flex-direction: row; text-align: left; gap: 20px; padding: 0; }
+      .step-num { width: 56px; height: 56px; flex-shrink: 0; margin-bottom: 0; font-size: 1.2rem; }
+
+      .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .appointment-wrapper { grid-template-columns: 1fr; }
+      .appointment-form { padding: 28px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+
+      .articles-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .doctors-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================================
+     NAVBAR
+=================================== -->
+<header id="navbar" role="banner">
+  <div class="container">
+    <nav class="navbar-inner" role="navigation" aria-label="Navigasi utama">
+      <a href="#hero" class="navbar-logo" aria-label="SehatKu - Halaman Utama">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 2C11 2 5 5.5 5 11.5C5 14.537 7.686 17 11 17C14.314 17 17 14.537 17 11.5C17 5.5 11 2 11 2Z" fill="white" opacity="0.9"/>
+            <path d="M8.5 11H13.5M11 8.5V13.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        SehatKu
+      </a>
+
+      <ul class="navbar-links" role="list">
+        <li><a href="#hero" class="active">Beranda</a></li>
+        <li><a href="#fitur">Layanan</a></li>
+        <li><a href="#dokter">Dokter</a></li>
+        <li><a href="#janji">Jadwal</a></li>
+        <li><a href="#artikel">Artikel</a></li>
+        <li><a href="#footer">Kontak</a></li>
+      </ul>
+
+      <div class="navbar-cta">
+        <a href="#janji" class="btn btn-primary" aria-label="Buat janji konsultasi sekarang">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" stroke="white" stroke-width="1.5"/><path d="M5 1v3M11 1v3M2 7h12" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Buat Janji
+        </a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+    <a href="#hero">Beranda</a>
+    <a href="#fitur">Layanan</a>
+    <a href="#dokter">Dokter</a>
+    <a href="#janji">Jadwal</a>
+    <a href="#artikel">Artikel</a>
+    <a href="#footer">Kontak</a>
+    <a href="#janji" class="btn btn-primary">Buat Janji Sekarang</a>
+  </div>
+</header>
+
+<!-- ===================================
+     HERO SECTION
+=================================== -->
+<main id="main-content">
+<section id="hero" aria-label="Selamat datang di SehatKu">
+  <div class="hero-bg-shape" aria-hidden="true"></div>
+  <div class="hero-bg-shape-2" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-badge fade-in">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#2A7D6F" opacity="0.3"/><circle cx="6" cy="6" r="3" fill="#2A7D6F"/></svg>
+          Konsultasi Online · Terpercaya · Mudah
+        </div>
+        <h1 class="hero-title fade-in fade-in-delay-1">
+          Kesehatan Anda, <em>Prioritas</em> Kami Selalu
+        </h1>
+        <p class="hero-subtitle fade-in fade-in-delay-2">
+          Konsultasikan keluhan kesehatan Anda dengan dokter berpengalaman, kapan saja dan di mana saja. Layanan untuk semua usia — cepat, aman, dan terjangkau.
+        </p>
+        <div class="hero-actions fade-in fade-in-delay-3">
+          <a href="#janji" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2a7 7 0 100 14A7 7 0 009 2zm0 3v4l3 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Konsultasi Sekarang
+          </a>
+          <a href="#cara-kerja" class="btn btn-secondary">
+            Pelajari Lebih Lanjut
+          </a>
+        </div>
+        <div class="hero-stats fade-in fade-in-delay-4" aria-label="Statistik layanan kami">
+          <div class="hero-stat">
+            <div class="hero-stat-num">10.000+</div>
+            <div class="hero-stat-label">Pasien Aktif</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">50+</div>
+            <div class="hero-stat-label">Dokter Spesialis</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">4.9★</div>
+            <div class="hero-stat-label">Rating Rata-rata</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Illustration -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-illustration">
+          <!-- Main SVG Illustration -->
+          <svg viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi konsultasi kesehatan">
+            <!-- Background circle -->
+            <circle cx="230" cy="220" r="180" fill="#F0F8F6"/>
+            <!-- Doctor figure body -->
+            <rect x="160" y="170" width="140" height="180" rx="20" fill="#2A7D6F"/>
+            <!-- Coat detail -->
+            <rect x="200" y="170" width="60" height="180" rx="0" fill="white" opacity="0.15"/>
+            <!-- Stethoscope -->
+            <path d="M195 210 Q185 230 185 250 Q185 270 205 270 Q225 270 225 250" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="205" cy="272" r="7" fill="white" opacity="0.8"/>
+            <!-- Head -->
+            <circle cx="230" cy="148" r="38" fill="#FDDBC5"/>
+            <!-- Hair -->
+            <path d="M195 138 Q200 110 230 108 Q260 110 265 138 Q255 125 230 125 Q205 125 195 138Z" fill="#5C3B28"/>
+            <!-- Eyes -->
+            <ellipse cx="219" cy="148" rx="4.5" ry="5" fill="#3D2B1F"/>
+            <ellipse cx="241" cy="148" rx="4.5" ry="5" fill="#3D2B1F"/>
+            <!-- Smile -->
+            <path d="M220 163 Q230 170 240 163" stroke="#c97b55" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- Clipboard -->
+            <rect x="248" y="225" width="52" height="64" rx="6" fill="white"/>
+            <rect x="255" y="218" width="38" height="12" rx="4" fill="#e0e0e0"/>
+            <rect x="255" y="238" width="38" height="3" rx="1.5" fill="#E5E7EB"/>
+            <rect x="255" y="247" width="30" height="3" rx="1.5" fill="#E5E7EB"/>
+            <rect x="255" y="256" width="34" height="3" rx="1.5" fill="#E5E7EB"/>
+            <rect x="255" y="265" width="24" height="3" rx="1.5" fill="#2A7D6F" opacity="0.5"/>
+            <!-- Arms -->
+            <rect x="130" y="178" width="32" height="18" rx="9" fill="#2A7D6F"/>
+            <rect x="298" y="178" width="32" height="18" rx="9" fill="#2A7D6F"/>
+            <!-- Hands -->
+            <circle cx="138" cy="188" r="14" fill="#FDDBC5"/>
+            <circle cx="322" cy="188" r="14" fill="#FDDBC5"/>
+            <!-- Badge -->
+            <rect x="173" y="200" width="44" height="20" rx="4" fill="white" opacity="0.25"/>
+            <text x="195" y="214" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif">DOKTER</text>
+            <!-- Decorative elements -->
+            <circle cx="88" cy="120" r="28" fill="#4BA3C3" opacity="0.12"/>
+            <circle cx="372" cy="80" r="20" fill="#2A7D6F" opacity="0.1"/>
+            <circle cx="60" cy="300" r="16" fill="#4BA3C3" opacity="0.08"/>
+            <circle cx="400" cy="320" r="24" fill="#2A7D6F" opacity="0.08"/>
+            <!-- Plus signs -->
+            <path d="M88 110 v20 M78 120 h20" stroke="#4BA3C3" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+            <path d="M372 72 v16 M364 80 h16" stroke="#2A7D6F" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+          </svg>
+
+          <!-- Floating cards -->
+          <div class="hero-card-float card-1">
+            <div class="float-icon" style="background:#e8f4f2;">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 3v5l3.5 2" stroke="#2A7D6F" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="float-text-main">Respons Cepat</div>
+              <div class="float-text-sub">Rata-rata &lt; 5 menit</div>
+            </div>
+          </div>
+
+          <div class="hero-card-float card-2">
+            <div class="float-icon" style="background:#e8f4f9;">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2a4 4 0 100 8 4 4 0 000-8zm-7 14c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#4BA3C3" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="float-text-main">Dokter Terverifikasi</div>
+              <div class="float-text-sub">SIP & STR Terdaftar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Wave -->
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px;">
+      <path d="M0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 L0 60Z" fill="#F7F9FC"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===================================
+     FITUR UNGGULAN
+=================================== -->
+<section id="fitur" aria-labelledby="fitur-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag fade-in">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1l1.5 3 3.5.5-2.5 2.5.5 3.5L6 9l-3 1.5.5-3.5L1 4.5l3.5-.5z" fill="#2A7D6F"/></svg>
+        Keunggulan Kami
+      </div>
+      <h2 class="section-title fade-in fade-in-delay-1" id="fitur-title">Kenapa Pilih SehatKu?</h2>
+      <p class="section-subtitle fade-in fade-in-delay-2">Kami hadir untuk memastikan setiap orang mendapatkan akses layanan kesehatan berkualitas dengan mudah dan terjangkau.</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <article class="feature-card fade-in fade-in-delay-1">
+        <div class="feature-icon teal" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="5" width="20" height="16" rx="3" stroke="#2A7D6F" stroke-width="1.8"/><path d="M9 13l3 3 5-5" stroke="#2A7D6F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feature-title">Konsultasi Online</h3>
+        <p class="feature-desc">Konsultasi dengan dokter via chat atau video call dari rumah. Tidak perlu antri panjang, hemat waktu dan tenaga.</p>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="feature-card fade-in fade-in-delay-2">
+        <div class="feature-icon blue" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="10" r="5" stroke="#4BA3C3" stroke-width="1.8"/><path d="M5 22c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#4BA3C3" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feature-title">Dokter Berpengalaman</h3>
+        <p class="feature-desc">Semua dokter kami telah terverifikasi, memiliki SIP & STR aktif, dan pengalaman praktik minimal 5 tahun.</p>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="feature-card fade-in fade-in-delay-3">
+        <div class="feature-icon gold" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="4" width="20" height="18" rx="3" stroke="#d97706" stroke-width="1.8"/><path d="M8 2v4M18 2v4M3 10h20" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/><path d="M8 15h4M8 18.5h6" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feature-title">Jadwal Fleksibel</h3>
+        <p class="feature-desc">Tersedia 24/7 termasuk hari libur. Pilih jadwal sesuai kenyamanan Anda tanpa batasan waktu.</p>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="feature-card fade-in fade-in-delay-4">
+        <div class="feature-icon rose" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3l2.5 5 5.5 1-4 4 1 5.5L13 16l-5 2.5 1-5.5-4-4 5.5-1L13 3z" stroke="#e05f7d" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feature-title">Privasi Terjaga</h3>
+        <p class="feature-desc">Data medis dan rekam jejak konsultasi Anda dijaga kerahasiaannya dengan enkripsi tingkat tinggi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================
+     CARA KERJA
+=================================== -->
+<section id="cara-kerja" aria-labelledby="cara-kerja-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag fade-in">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M6 2l4 4-4 4" stroke="#2A7D6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Panduan Penggunaan
+      </div>
+      <h2 class="section-title fade-in fade-in-delay-1" id="cara-kerja-title">Mudah dalam 4 Langkah</h2>
+      <p class="section-subtitle fade-in fade-in-delay-2">Mulai konsultasi kesehatan Anda dalam hitungan menit. Proses yang sederhana untuk semua kalangan.</p>
+    </div>
+
+    <div class="steps-wrapper">
+      <div class="steps-connector" aria-hidden="true"></div>
+
+      <div class="step-item fade-in fade-in-delay-1">
+        <div class="step-num" aria-hidden="true">1</div>
+        <div>
+          <h3 class="step-title">Daftar Akun</h3>
+          <p class="step-desc">Buat akun gratis dengan email atau nomor HP. Proses hanya 2 menit.</p>
+        </div>
+      </div>
+
+      <div class="step-item fade-in fade-in-delay-2">
+        <div class="step-num" aria-hidden="true">2</div>
+        <div>
+          <h3 class="step-title">Pilih Dokter</h3>
+          <p class="step-desc">Temukan dokter spesialis yang sesuai dengan kebutuhan kesehatan Anda.</p>
+        </div>
+      </div>
+
+      <div class="step-item fade-in fade-in-delay-3">
+        <div class="step-num" aria-hidden="true">3</div>
+        <div>
+          <h3 class="step-title">Pilih Jadwal</h3>
+          <p class="step-desc">Tentukan tanggal dan waktu yang paling nyaman untuk Anda.</p>
+        </div>
+      </div>
+
+      <div class="step-item fade-in fade-in-delay-4">
+        <div class="step-num" aria-hidden="true">4</div>
+        <div>
+          <h3 class="step-title">Konsultasi</h3>
+          <p class="step-desc">Mulai sesi konsultasi dan dapatkan saran medis dari dokter berpengalaman.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================
+     DOKTER / SPESIALIS
+=================================== -->
+<section id="dokter" aria-labelledby="dokter-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag fade-in">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="5" r="3" stroke="#2A7D6F" stroke-width="1.5"/><path d="M2 11c0-2.209 1.79-4 4-4s4 1.791 4 4" stroke="#2A7D6F" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Tim Medis Kami
+      </div>
+      <h2 class="section-title fade-in fade-in-delay-1" id="dokter-title">Dokter Spesialis Pilihan</h2>
+      <p class="section-subtitle fade-in fade-in-delay-2">Didukung oleh tim dokter berpengalaman dari berbagai bidang spesialisasi untuk melayani seluruh kebutuhan kesehatan Anda.</p>
+    </div>
+
+    <div class="doctors-grid">
+
+      <!-- Dokter 1 -->
+      <article class="doctor-card fade-in fade-in-delay-1">
+        <svg class="doctor-avatar" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Dr. Aditya Putra">
+          <circle cx="44" cy="44" r="44" fill="#d4f0eb"/>
+          <circle cx="44" cy="36" r="16" fill="#FDDBC5"/>
+          <path d="M30 32 Q34 14 44 13 Q54 14 58 32 Q50 22 44 22 Q38 22 30 32Z" fill="#5C3B28"/>
+          <ellipse cx="38" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <path d="M39 47 Q44 51 49 47" stroke="#c97b55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="20" y="60" width="48" height="34" rx="12" fill="#2A7D6F"/>
+          <rect x="34" y="60" width="20" height="34" rx="0" fill="white" opacity="0.12"/>
+          <path d="M38 74 Q34 78 34 84 Q34 90 40 90" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="40" cy="91" r="3" fill="white" opacity="0.7"/>
+        </svg>
+        <h3 class="doctor-name">dr. Aditya Putra, Sp.PD</h3>
+        <span class="doctor-spec">Penyakit Dalam</span>
+        <div class="doctor-info">
+          <div class="doctor-info-item"><strong>8 th</strong><span>Pengalaman</span></div>
+          <div class="doctor-info-item"><strong>2.4K+</strong><span>Pasien</span></div>
+          <div class="doctor-info-item"><strong>98%</strong><span>Puas</span></div>
+        </div>
+        <div class="stars" aria-label="Rating 5 dari 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Fitur profil dokter segera hadir!')" aria-label="Lihat profil dr. Aditya Putra">Lihat Profil</button>
+      </article>
+
+      <!-- Dokter 2 -->
+      <article class="doctor-card fade-in fade-in-delay-2">
+        <svg class="doctor-avatar" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Dr. Sari Dewi">
+          <circle cx="44" cy="44" r="44" fill="#daeef9"/>
+          <circle cx="44" cy="36" r="16" fill="#FDDBC5"/>
+          <path d="M28 38 Q28 15 44 13 Q60 15 60 38" fill="#3B1F1A"/>
+          <path d="M28 32 Q26 48 26 52 Q26 56 30 56" fill="#3B1F1A"/>
+          <path d="M60 32 Q62 48 62 52 Q62 56 58 56" fill="#3B1F1A"/>
+          <ellipse cx="38" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <path d="M39 47 Q44 51 49 47" stroke="#c97b55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="20" y="60" width="48" height="34" rx="12" fill="#4BA3C3"/>
+          <rect x="34" y="60" width="20" height="34" rx="0" fill="white" opacity="0.12"/>
+        </svg>
+        <h3 class="doctor-name">dr. Sari Dewi, Sp.A</h3>
+        <span class="doctor-spec" style="background:#daeef9;color:#4BA3C3;">Dokter Anak</span>
+        <div class="doctor-info">
+          <div class="doctor-info-item"><strong>10 th</strong><span>Pengalaman</span></div>
+          <div class="doctor-info-item"><strong>3.1K+</strong><span>Pasien</span></div>
+          <div class="doctor-info-item"><strong>99%</strong><span>Puas</span></div>
+        </div>
+        <div class="stars" aria-label="Rating 5 dari 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Fitur profil dokter segera hadir!')" aria-label="Lihat profil dr. Sari Dewi">Lihat Profil</button>
+      </article>
+
+      <!-- Dokter 3 -->
+      <article class="doctor-card fade-in fade-in-delay-3">
+        <svg class="doctor-avatar" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Dr. Hendra Kusuma">
+          <circle cx="44" cy="44" r="44" fill="#fde8d8"/>
+          <circle cx="44" cy="36" r="16" fill="#FDDBC5"/>
+          <path d="M30 32 Q34 14 44 13 Q54 14 58 32 Q50 22 44 22 Q38 22 30 32Z" fill="#7B4B2A"/>
+          <ellipse cx="38" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <path d="M39 47 Q44 51 49 47" stroke="#c97b55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="20" y="60" width="48" height="34" rx="12" fill="#e67e22"/>
+          <rect x="34" y="60" width="20" height="34" rx="0" fill="white" opacity="0.12"/>
+        </svg>
+        <h3 class="doctor-name">dr. Hendra K., Sp.JP</h3>
+        <span class="doctor-spec" style="background:#fde8d8;color:#e67e22;">Jantung & Pembuluh</span>
+        <div class="doctor-info">
+          <div class="doctor-info-item"><strong>12 th</strong><span>Pengalaman</span></div>
+          <div class="doctor-info-item"><strong>1.8K+</strong><span>Pasien</span></div>
+          <div class="doctor-info-item"><strong>97%</strong><span>Puas</span></div>
+        </div>
+        <div class="stars" aria-label="Rating 4.5 dari 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star half" aria-hidden="true">★</span>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Fitur profil dokter segera hadir!')" aria-label="Lihat profil dr. Hendra Kusuma">Lihat Profil</button>
+      </article>
+
+      <!-- Dokter 4 -->
+      <article class="doctor-card fade-in fade-in-delay-1">
+        <svg class="doctor-avatar" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Dr. Rina Wulandari">
+          <circle cx="44" cy="44" r="44" fill="#f0e8f8"/>
+          <circle cx="44" cy="36" r="16" fill="#FDDBC5"/>
+          <path d="M28 38 Q28 14 44 12 Q60 14 60 38" fill="#2D1B69"/>
+          <path d="M28 32 Q26 50 26 54" fill="#2D1B69"/>
+          <path d="M60 32 Q62 50 62 54" fill="#2D1B69"/>
+          <ellipse cx="38" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <path d="M39 47 Q44 51 49 47" stroke="#c97b55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="20" y="60" width="48" height="34" rx="12" fill="#8b5cf6"/>
+          <rect x="34" y="60" width="20" height="34" rx="0" fill="white" opacity="0.12"/>
+        </svg>
+        <h3 class="doctor-name">dr. Rina Wulandari, M.Gizi</h3>
+        <span class="doctor-spec" style="background:#f0e8f8;color:#8b5cf6;">Gizi Klinik</span>
+        <div class="doctor-info">
+          <div class="doctor-info-item"><strong>7 th</strong><span>Pengalaman</span></div>
+          <div class="doctor-info-item"><strong>2.0K+</strong><span>Pasien</span></div>
+          <div class="doctor-info-item"><strong>99%</strong><span>Puas</span></div>
+        </div>
+        <div class="stars" aria-label="Rating 5 dari 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Fitur profil dokter segera hadir!')" aria-label="Lihat profil dr. Rina Wulandari">Lihat Profil</button>
+      </article>
+
+      <!-- Dokter 5 -->
+      <article class="doctor-card fade-in fade-in-delay-2">
+        <svg class="doctor-avatar" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Dr. Budi Santoso">
+          <circle cx="44" cy="44" r="44" fill="#e8f4f2"/>
+          <circle cx="44" cy="36" r="16" fill="#FDDBC5"/>
+          <path d="M30 32 Q34 14 44 13 Q54 14 58 32 Q50 22 44 22 Q38 22 30 32Z" fill="#4A3728"/>
+          <ellipse cx="38" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <path d="M38 46 Q44 50 50 46" stroke="#c97b55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Glasses -->
+          <rect x="32" y="34" width="11" height="8" rx="4" stroke="#555" stroke-width="1.5" fill="none"/>
+          <rect x="45" y="34" width="11" height="8" rx="4" stroke="#555" stroke-width="1.5" fill="none"/>
+          <path d="M43 38h2" stroke="#555" stroke-width="1.5"/>
+          <rect x="20" y="60" width="48" height="34" rx="12" fill="#2A7D6F"/>
+          <rect x="34" y="60" width="20" height="34" rx="0" fill="white" opacity="0.12"/>
+        </svg>
+        <h3 class="doctor-name">dr. Budi Santoso, Sp.KJ</h3>
+        <span class="doctor-spec" style="background:#e8f4f2;color:#2A7D6F;">Psikiatri & Jiwa</span>
+        <div class="doctor-info">
+          <div class="doctor-info-item"><strong>9 th</strong><span>Pengalaman</span></div>
+          <div class="doctor-info-item"><strong>1.5K+</strong><span>Pasien</span></div>
+          <div class="doctor-info-item"><strong>98%</strong><span>Puas</span></div>
+        </div>
+        <div class="stars" aria-label="Rating 5 dari 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Fitur profil dokter segera hadir!')" aria-label="Lihat profil dr. Budi Santoso">Lihat Profil</button>
+      </article>
+
+      <!-- Dokter 6 -->
+      <article class="doctor-card fade-in fade-in-delay-3">
+        <svg class="doctor-avatar" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Dr. Maya Indira">
+          <circle cx="44" cy="44" r="44" fill="#fdf0f3"/>
+          <circle cx="44" cy="36" r="16" fill="#FDDBC5"/>
+          <path d="M28 38 Q28 14 44 12 Q60 14 60 38" fill="#3B1515"/>
+          <path d="M28 32 Q25 50 26 56" fill="#3B1515"/>
+          <path d="M60 32 Q63 50 62 56" fill="#3B1515"/>
+          <ellipse cx="38" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="37" rx="2.5" ry="3" fill="#3D2B1F"/>
+          <path d="M39 47 Q44 51 49 47" stroke="#c97b55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="20" y="60" width="48" height="34" rx="12" fill="#e05f7d"/>
+          <rect x="34" y="60" width="20" height="34" rx="0" fill="white" opacity="0.12"/>
+        </svg>
+        <h3 class="doctor-name">dr. Maya Indira, Sp.KK</h3>
+        <span class="doctor-spec" style="background:#fdf0f3;color:#e05f7d;">Kulit & Kelamin</span>
+        <div class="doctor-info">
+          <div class="doctor-info-item"><strong>6 th</strong><span>Pengalaman</span></div>
+          <div class="doctor-info-item"><strong>2.2K+</strong><span>Pasien</span></div>
+          <div class="doctor-info-item"><strong>97%</strong><span>Puas</span></div>
+        </div>
+        <div class="stars" aria-label="Rating 4.5 dari 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star half" aria-hidden="true">★</span>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Fitur profil dokter segera hadir!')" aria-label="Lihat profil dr. Maya Indira">Lihat Profil</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================================
+     FORMULIR BUAT JANJI
+=================================== -->
+<section id="janji" aria-labelledby="janji-title">
+  <div class="container">
+    <div class="appointment-wrapper">
+      <!-- Left Info -->
+      <div class="appointment-info fade-in">
+        <div class="section-tag">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1" y="2" width="10" height="9" rx="2" stroke="#2A7D6F" stroke-width="1.5"/><path d="M4 1v2M8 1v2M1 5h10" stroke="#2A7D6F" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Buat Janji Temu
+        </div>
+        <h2 class="section-title" id="janji-title">Jadwalkan Konsultasi Anda Hari Ini</h2>
+        <p class="section-subtitle">Isi formulir di samping dan tim kami akan segera menghubungi Anda untuk konfirmasi jadwal.</p>
+
+        <div class="appointment-benefits">
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 3v5l3 2" stroke="#2A7D6F" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="benefit-text-title">Konfirmasi dalam 5 Menit</div>
+              <div class="benefit-text-desc">Tim kami segera menghubungi Anda setelah pendaftaran</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="#2A7D6F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="benefit-text-title">Tanpa Biaya Pendaftaran</div>
+              <div class="benefit-text-desc">Daftar dan pilih jadwal sepenuhnya gratis</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 100 8 4 4 0 000-8zM3 18c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#2A7D6F" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="benefit-text-title">Dokter Sesuai Kebutuhan</div>
+              <div class="benefit-text-desc">Kami akan merekomendasikan dokter terbaik untuk Anda</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="fade-in fade-in-delay-2">
+        <div class="appointment-form" id="appointmentForm">
+          <h3 class="form-title">Isi Data Diri Anda</h3>
+
+          <div class="form-grid" id="formFields">
+            <!-- Nama -->
+            <div class="form-group full">
+              <label for="nama">Nama Lengkap <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" autocomplete="name" aria-required="true" />
+              <span class="error-msg" id="nama-error" role="alert">Nama lengkap wajib diisi</span>
+            </div>
+
+            <!-- HP -->
+            <div class="form-group">
+              <label for="hp">Nomor HP <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <input type="tel" id="hp" name="hp" placeholder="0812-xxxx-xxxx" autocomplete="tel" aria-required="true" />
+              <span class="error-msg" id="hp-error" role="alert">Nomor HP wajib diisi</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email" aria-required="true" />
+              <span class="error-msg" id="email-error" role="alert">Email tidak valid</span>
+            </div>
+
+            <!-- Spesialisasi -->
+            <div class="form-group full">
+              <label for="spesialis">Pilih Spesialisasi <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <select id="spesialis" name="spesialis" aria-required="true">
+                <option value="">-- Pilih spesialisasi --</option>
+                <option value="umum">Dokter Umum</option>
+                <option value="anak">Dokter Anak</option>
+                <option value="jantung">Jantung & Pembuluh Darah</option>
+                <option value="gizi">Gizi Klinik</option>
+                <option value="psikiatri">Psikiatri & Kesehatan Jiwa</option>
+                <option value="kulit">Kulit & Kelamin</option>
+                <option value="penyakit-dalam">Penyakit Dalam</option>
+              </select>
+              <span class="error-msg" id="spesialis-error" role="alert">Spesialisasi wajib dipilih</span>
+            </div>
+
+            <!-- Tanggal -->
+            <div class="form-group">
+              <label for="tanggal">Tanggal Konsultasi <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <input type="date" id="tanggal" name="tanggal" aria-required="true" />
+              <span class="error-msg" id="tanggal-error" role="alert">Tanggal wajib dipilih</span>
+            </div>
+
+            <!-- Jam -->
+            <div class="form-group">
+              <label for="jam">Jam Konsultasi <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <select id="jam" name="jam" aria-required="true">
+                <option value="">-- Pilih jam --</option>
+                <option value="08:00">08:00 WIB</option>
+                <option value="09:00">09:00 WIB</option>
+                <option value="10:00">10:00 WIB</option>
+                <option value="11:00">11:00 WIB</option>
+                <option value="13:00">13:00 WIB</option>
+                <option value="14:00">14:00 WIB</option>
+                <option value="15:00">15:00 WIB</option>
+                <option value="16:00">16:00 WIB</option>
+                <option value="19:00">19:00 WIB</option>
+                <option value="20:00">20:00 WIB</option>
+              </select>
+              <span class="error-msg" id="jam-error" role="alert">Jam wajib dipilih</span>
+            </div>
+
+            <!-- Keluhan -->
+            <div class="form-group full">
+              <label for="keluhan">Keluhan Singkat</label>
+              <textarea id="keluhan" name="keluhan" placeholder="Ceritakan keluhan atau gejala yang Anda rasakan..." rows="3"></textarea>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary form-submit-btn" id="submitBtn" onclick="handleSubmit()">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2" stroke="white" stroke-width="1.5"/><path d="M5 2v3M13 2v3M2 7h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M6 11l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Buat Janji Sekarang
+          </button>
+
+          <!-- Success Message -->
+          <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+            <div class="form-success-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M10 18l5 5 11-11" stroke="#2A7D6F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="form-success-title">Janji Berhasil Dibuat!</h3>
+            <p class="form-success-text">Terima kasih! Tim kami akan menghubungi Anda dalam 5 menit untuk konfirmasi jadwal konsultasi.</p>
+            <button class="btn btn-primary" style="margin-top:20px;" onclick="resetForm()">Buat Janji Lain</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================
+     ARTIKEL KESEHATAN
+=================================== -->
+<section id="artikel" aria-labelledby="artikel-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag fade-in">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2h8v8H2z" rx="1" stroke="#2A7D6F" stroke-width="1.5"/><path d="M4 4.5h4M4 6.5h3" stroke="#2A7D6F" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Tips & Edukasi
+      </div>
+      <h2 class="section-title fade-in fade-in-delay-1" id="artikel-title">Artikel Kesehatan Terkini</h2>
+      <p class="section-subtitle fade-in fade-in-delay-2">Informasi kesehatan terpercaya yang ditulis oleh dokter-dokter kami untuk membantu Anda hidup lebih sehat.</p>
+    </div>
+
+    <div class="articles-grid">
+      <!-- Artikel 1 -->
+      <article class="article-card fade-in fade-in-delay-1">
+        <div class="article-img article-img-1" aria-hidden="true">
+          <svg viewBox="0 0 240 160" width="240" height="160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="80" r="55" fill="white" opacity="0.4"/>
+            <path d="M100 60 Q110 40 120 60 Q130 40 140 60 Q150 80 120 100 Q90 80 100 60Z" fill="#2A7D6F" opacity="0.7"/>
+            <path d="M80 85 Q85 75 95 80 Q90 90 80 85Z" fill="#2A7D6F" opacity="0.4"/>
+            <path d="M145 85 Q150 75 160 80 Q155 90 145 85Z" fill="#2A7D6F" opacity="0.4"/>
+            <circle cx="76" cy="60" r="12" fill="#4BA3C3" opacity="0.3"/>
+            <circle cx="164" cy="100" r="8" fill="#2A7D6F" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Nutrisi</span>
+          <h3 class="article-title">5 Makanan Super untuk Menjaga Kesehatan Jantung Anda</h3>
+          <div class="article-meta">
+            <span>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1" y="2" width="11" height="10" rx="2" stroke="#6B7280" stroke-width="1.3"/><path d="M4 1v2M9 1v2M1 5h11" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+              12 Jun 2025
+            </span>
+            <span>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" stroke="#6B7280" stroke-width="1.3"/><path d="M6.5 4v3l2 1" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+              4 menit baca
+            </span>
+          </div>
+          <button class="btn btn-outline" onclick="alert('Artikel lengkap segera hadir!')">Baca Selengkapnya</button>
+        </div>
+      </article>
+
+      <!-- Artikel 2 -->
+      <article class="article-card fade-in fade-in-delay-2">
+        <div class="article-img article-img-2" aria-hidden="true">
+          <svg viewBox="0 0 240 160" width="240" height="160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="80" r="50" fill="white" opacity="0.4"/>
+            <rect x="100" y="55" width="40" height="50" rx="20" fill="#4BA3C3" opacity="0.6"/>
+            <circle cx="120" cy="50" r="18" fill="#4BA3C3" opacity="0.5"/>
+            <path d="M108 78 Q118 82 132 78" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="112" cy="72" rx="3" ry="4" fill="white" opacity="0.8"/>
+            <ellipse cx="128" cy="72" rx="3" ry="4" fill="white" opacity="0.8"/>
+            <circle cx="80" cy="50" r="10" fill="#2A7D6F" opacity="0.25"/>
+            <circle cx="160" cy="110" r="14" fill="#4BA3C3" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="article-body">
+          <span class="article-tag blue">Mental Health</span>
+          <h3 class="article-title">Mengenali Tanda Stres Berlebihan dan Cara Mengatasinya</h3>
+          <div class="article-meta">
+            <span>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1" y="2" width="11" height="10" rx="2" stroke="#6B7280" stroke-width="1.3"/><path d="M4 1v2M9 1v2M1 5h11" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+              8 Jun 2025
+            </span>
+            <span>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" stroke="#6B7280" stroke-width="1.3"/><path d="M6.5 4v3l2 1" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+              6 menit baca
+            </span>
+          </div>
+          <button class="btn btn-outline" onclick="alert('Artikel lengkap segera hadir!')">Baca Selengkapnya</button>
+        </div>
+      </article>
+
+      <!-- Artikel 3 -->
+      <article class="article-card fade-in fade-in-delay-3">
+        <div class="article-img article-img-3" aria-hidden="true">
+          <svg viewBox="0 0 240 160" width="240" height="160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="80" r="50" fill="white" opacity="0.4"/>
+            <path d="M80 100 L120 45 L160 100Z" fill="#e67e22" opacity="0.5"/>
+            <circle cx="120" cy="85" r="22" fill="#e67e22" opacity="0.35"/>
+            <path d="M108 75 Q120 65 132 75 Q132 90 120 98 Q108 90 108 75Z" fill="white" opacity="0.5"/>
+            <circle cx="75" cy="115" r="10" fill="#e67e22" opacity="0.2"/>
+            <circle cx="165" cy="50" r="8" fill="#d97706" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="article-body">
+          <span class="article-tag orange">Kesehatan Anak</span>
+          <h3 class="article-title">Panduan Imunisasi Lengkap untuk Anak Usia 0–12 Tahun</h3>
+          <div class="article-meta">
+            <span>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1" y="2" width="11" height="10" rx="2" stroke="#6B7280" stroke-width="1.3"/><path d="M4 1v2M9 1v2M1 5h11" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+              3 Jun 2025
+            </span>
+            <span>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" stroke="#6B7280" stroke-width="1.3"/><path d="M6.5 4v3l2 1" stroke="#6B7280" stroke-width="1.3" stroke-linecap="round"/></svg>
+              5 menit baca
+            </span>
+          </div>
+          <button class="btn btn-outline" onclick="alert('Artikel lengkap segera hadir!')">Baca Selengkapnya</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================
+     TESTIMONI
+=================================== -->
+<section id="testimoni" aria-labelledby="testimoni-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag fade-in">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1l1.5 3 3.5.5-2.5 2.5.5 3.5L6 9l-3 1.5.5-3.5L1 4.5l3.5-.5z" fill="#2A7D6F"/></svg>
+        Kata Mereka
+      </div>
+      <h2 class="section-title fade-in fade-in-delay-1" id="testimoni-title">Dipercaya Ribuan Pasien</h2>
+      <p class="section-subtitle fade-in fade-in-delay-2">Dengarkan cerita nyata dari pasien-pasien kami yang telah merasakan manfaat konsultasi bersama SehatKu.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <!-- Testimoni 1 -->
+      <blockquote class="testimonial-card fade-in fade-in-delay-1">
+        <div class="testimonial-stars" aria-label="Rating 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">Sangat membantu! Saya bisa konsultasi soal kesehatan anak saya tengah malam tanpa harus ke RS. Dokternya ramah dan responsif. Highly recommended untuk para orang tua.</p>
+        <footer class="testimonial-author">
+          <svg class="author-avatar" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Ibu Ratna">
+            <circle cx="24" cy="24" r="24" fill="#fde8d8"/>
+            <circle cx="24" cy="20" r="9" fill="#FDDBC5"/>
+            <path d="M14 22 Q14 12 24 11 Q34 12 34 22" fill="#3B1515"/>
+            <path d="M14 18 Q12 26 12 28" fill="#3B1515"/>
+            <path d="M34 18 Q36 26 36 28" fill="#3B1515"/>
+            <rect x="10" y="33" width="28" height="18" rx="8" fill="#e05f7d" opacity="0.8"/>
+          </svg>
+          <div>
+            <div class="author-name">Ibu Ratna Sari</div>
+            <div class="author-detail">Ibu Rumah Tangga · Jakarta</div>
+          </div>
+        </footer>
+      </blockquote>
+
+      <!-- Testimoni 2 -->
+      <blockquote class="testimonial-card fade-in fade-in-delay-2">
+        <div class="testimonial-stars" aria-label="Rating 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">Sebagai pekerja kantoran yang sibuk, SehatKu adalah solusi terbaik. Antarmukanya mudah digunakan bahkan untuk orang seperti saya yang tidak terlalu melek teknologi.</p>
+        <footer class="testimonial-author">
+          <svg class="author-avatar" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Pak Dino">
+            <circle cx="24" cy="24" r="24" fill="#e8f4f2"/>
+            <circle cx="24" cy="20" r="9" fill="#FDDBC5"/>
+            <path d="M15 19 Q19 8 24 8 Q29 8 33 19 Q27 14 24 14 Q21 14 15 19Z" fill="#5C3B28"/>
+            <ellipse cx="19.5" cy="20" rx="2" ry="2.5" fill="#3D2B1F"/>
+            <ellipse cx="28.5" cy="20" rx="2" ry="2.5" fill="#3D2B1F"/>
+            <rect x="10" y="33" width="28" height="18" rx="8" fill="#2A7D6F" opacity="0.9"/>
+          </svg>
+          <div>
+            <div class="author-name">Bapak Dino Pratama</div>
+            <div class="author-detail">Karyawan Swasta · Surabaya</div>
+          </div>
+        </footer>
+      </blockquote>
+
+      <!-- Testimoni 3 -->
+      <blockquote class="testimonial-card fade-in fade-in-delay-3">
+        <div class="testimonial-stars" aria-label="Rating 5 bintang">
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
+          <span class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">Saya sudah 65 tahun dan awalnya khawatir tidak bisa menggunakan aplikasi ini. Ternyata tampilannya sangat mudah dipahami. Dokternya juga sabar menjelaskan kondisi saya.</p>
+        <footer class="testimonial-author">
+          <svg class="author-avatar" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Ibu Sulastri">
+            <circle cx="24" cy="24" r="24" fill="#f0e8f8"/>
+            <circle cx="24" cy="20" r="9" fill="#FDDBC5"/>
+            <path d="M15 22 Q15 11 24 10 Q33 11 33 22" fill="#8b8b8b"/>
+            <path d="M14 18 Q12 28 13 30" fill="#8b8b8b"/>
+            <path d="M34 18 Q36 28 35 30" fill="#8b8b8b"/>
+            <rect x="10" y="33" width="28" height="18" rx="8" fill="#8b5cf6" opacity="0.8"/>
+          </svg>
+          <div>
+            <div class="author-name">Ibu Sulastri</div>
+            <div class="author-detail">Pensiunan · Bandung</div>
+          </div>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================
+     FAQ
+=================================== -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag fade-in">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#2A7D6F" stroke-width="1.5"/><path d="M6 7.5V8M5 4.5C5 3.948 5.448 3.5 6 3.5C6.552 3.5 7 3.948 7 4.5C7 5 6.5 5.5 6 6" stroke="#2A7D6F" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Pertanyaan Umum
+      </div>
+      <h2 class="section-title fade-in fade-in-delay-1" id="faq-title">Ada yang Ingin Ditanyakan?</h2>
+      <p class="section-subtitle fade-in fade-in-delay-2">Kami kumpulkan pertanyaan yang paling sering ditanyakan untuk membantu Anda lebih memahami layanan kami.</p>
+    </div>
+
+    <div class="faq-wrapper fade-in fade-in-delay-2">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq1-answer" onclick="toggleFaq(this)">
+          Apakah konsultasi di SehatKu aman dan terpercaya?
+          <div class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer" id="faq1-answer" role="region">
+          <div class="faq-answer-inner">
+            Ya, sangat aman. Seluruh dokter kami telah terverifikasi dengan SIP (Surat Izin Praktik) dan STR (Surat Tanda Registrasi) yang aktif. Data dan rekam medis Anda dilindungi dengan enkripsi end-to-end dan tidak pernah disebarluaskan kepada pihak ketiga tanpa izin Anda.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq2-answer" onclick="toggleFaq(this)">
+          Berapa biaya konsultasi di SehatKu?
+          <div class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer" id="faq2-answer" role="region">
+          <div class="faq-answer-inner">
+            Biaya konsultasi bervariasi tergantung jenis spesialisasi dan durasi konsultasi. Dokter umum mulai dari Rp 30.000 per sesi, sementara dokter spesialis mulai dari Rp 75.000 per sesi. Pendaftaran dan pembuatan janji sepenuhnya gratis tanpa biaya tambahan.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq3-answer" onclick="toggleFaq(this)">
+          Bagaimana jika saya tidak puas dengan hasil konsultasi?
+          <div class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer" id="faq3-answer" role="region">
+          <div class="faq-answer-inner">
+            Kepuasan Anda adalah prioritas kami. Jika Anda tidak puas dengan konsultasi, kami menawarkan garansi konsultasi ulang gratis dengan dokter berbeda dalam 24 jam. Anda juga dapat menghubungi tim dukungan kami untuk pengembalian dana penuh sesuai syarat dan ketentuan yang berlaku.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq4-answer" onclick="toggleFaq(this)">
+          Apakah dokter bisa mengeluarkan resep atau surat keterangan sakit?
+          <div class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer" id="faq4-answer" role="region">
+          <div class="faq-answer-inner">
+            Ya! Dokter kami dapat mengeluarkan resep digital yang dapat ditebus di apotek mitra SehatKu atau apotek pilihan Anda. Surat keterangan sakit (SKS) juga tersedia secara digital dengan tanda tangan elektronik yang sah secara hukum sesuai regulasi Kementerian Kesehatan RI.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq5-answer" onclick="toggleFaq(this)">
+          Apakah layanan ini cocok untuk lansia dan anak-anak?
+          <div class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer" id="faq5-answer" role="region">
+          <div class="faq-answer-inner">
+            Tentu! SehatKu dirancang untuk semua kelompok usia. Kami memiliki mode tampilan dengan teks yang lebih besar untuk lansia, dan fitur pendampingan keluarga di mana orang tua atau wali dapat mendampingi konsultasi anak secara online. Tim dokter kami pun terlatih untuk berkomunikasi dengan pasien dari berbagai kelompok umur.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq6-answer" onclick="toggleFaq(this)">
+          Bagaimana cara membatalkan atau mengubah jadwal konsultasi?
+          <div class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer" id="faq6-answer" role="region">
+          <div class="faq-answer-inner">
+            Anda dapat membatalkan atau mengubah jadwal kapan saja melalui halaman "Janji Saya" di akun Anda, paling lambat 2 jam sebelum waktu konsultasi. Jika perlu bantuan, hubungi tim kami melalui WhatsApp di 0811-2345-678 atau email ke bantuan@sehatku.id.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================================
+     FOOTER
+=================================== -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <div class="footer-logo" aria-label="SehatKu">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path d="M11 2C11 2 5 5.5 5 11.5C5 14.537 7.686 17 11 17C14.314 17 17 14.537 17 11.5C17 5.5 11 2 11 2Z" fill="white" opacity="0.9"/>
+              <path d="M8.5 11H13.5M11 8.5V13.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          SehatKu
+        </div>
+        <p class="footer-tagline">Platform konsultasi kesehatan online terpercaya untuk seluruh keluarga Indonesia. Kesehatan Anda, prioritas kami.</p>
+        <div class="footer-socials" aria-label="Media sosial SehatKu">
+          <!-- Instagram -->
+          <a href="#" class="social-btn" aria-label="Instagram SehatKu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.3"/><circle cx="8" cy="8" r="3" stroke="rgba(255,255,255,0.7)" stroke-width="1.3"/><circle cx="11.5" cy="4.5" r="0.8" fill="rgba(255,255,255,0.7)"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" class="social-btn" aria-label="Facebook SehatKu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 2.5H8.5C7.395 2.5 7 3.04 7 4v1.5H5.5V7.5H7V14h2.5V7.5h1.5l.5-2H9.5V4.5c0-.3.12-.5.5-.5H11V2.5H10z" stroke="rgba(255,255,255,0.7)" stroke-width="0.5" fill="rgba(255,255,255,0.7)"/></svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" class="social-btn" aria-label="Twitter SehatKu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 2.5l4.5 5.5L2.5 13.5h1.5l3.5-4.5 3 4.5H13.5L9 7.5 13.5 2.5H12L8.5 6.5l-3-4H2.5z" fill="rgba(255,255,255,0.7)"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="social-btn" aria-label="YouTube SehatKu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.3"/><path d="M6.5 6l4 2-4 2V6z" fill="rgba(255,255,255,0.7)"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigasi -->
+      <div>
+        <h3 class="footer-col-title">Navigasi</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="#hero">Beranda</a></li>
+          <li><a href="#fitur">Layanan Kami</a></li>
+          <li><a href="#dokter">Tim Dokter</a></li>
+          <li><a href="#janji">Buat Janji</a></li>
+          <li><a href="#artikel">Artikel Kesehatan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Layanan -->
+      <div>
+        <h3 class="footer-col-title">Layanan</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="#dokter">Dokter Umum</a></li>
+          <li><a href="#dokter">Spesialis Anak</a></li>
+          <li><a href="#dokter">Spesialis Jantung</a></li>
+          <li><a href="#dokter">Gizi Klinik</a></li>
+          <li><a href="#dokter">Psikiatri & Jiwa</a></li>
+          <li><a href="#dokter">Kulit & Kelamin</a></li>
+        </ul>
+      </div>
+
+      <!-- Kontak -->
+      <div>
+        <h3 class="footer-col-title">Kontak</h3>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3h12v10H3V3zm3 0v10M9 3v10M3 7h12M3 10h12" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/></svg>
+          <span>Jl. Kesehatan No. 17, Jakarta Selatan, 12340</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 4a1 1 0 011-1h2l1.5 3.5-1.5 1a9 9 0 004.5 4.5l1-1.5L15 12v2a1 1 0 01-1 1C6.268 15 3 8.732 3 5v-1z" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/></svg>
+          <span>0811-2345-678</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/><path d="M2 6l7 5 7-5" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/></svg>
+          <span>halo@sehatku.id</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/><path d="M9 5v4l2.5 2" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Senin–Minggu, 07.00–22.00 WIB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 SehatKu. Hak cipta dilindungi undang-undang.</p>
+      <p>Dibuat dengan ❤️ untuk kesehatan Indonesia</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================================
+     JAVASCRIPT
+=================================== -->
+<script>
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ===== HAMBURGER MENU =====
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ===== INTERSECTION OBSERVER (FADE-IN) =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Trigger hero elements immediately
+  document.querySelectorAll('#hero .fade-in').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+
+  // ===== ACTIVE NAV LINK (SCROLL SPY) =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar-links a');
+
+  const scrollSpy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+
+  sections.forEach(s => scrollSpy.observe(s));
+
+  // ===== FAQ ACCORDION =====
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-answer').style.maxHeight = '0';
+      openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+
+    // Open clicked (if it was closed)
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  // ===== FORM VALIDATION & SUBMIT =====
+  function validateField(id, errorId, condition) {
+    const field = document.getElementById(id);
+    const error = document.getElementById(errorId);
+    if (!condition(field.value)) {
+      field.classList.add('error');
+      error.style.display = 'block';
+      return false;
+    }
+    field.classList.remove('error');
+    error.style.display = 'none';
+    return true;
+  }
+
+  function handleSubmit() {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const today = new Date().toISOString().split('T')[0];
+
+    const validations = [
+      validateField('nama', 'nama-error', v => v.trim().length >= 3),
+      validateField('hp', 'hp-error', v => v.trim().length >= 9),
+      validateField('email', 'email-error', v => emailRegex.test(v)),
+      validateField('spesialis', 'spesialis-error', v => v !== ''),
+      validateField('tanggal', 'tanggal-error', v => v !== '' && v >= today),
+      validateField('jam', 'jam-error', v => v !== ''),
+    ];
+
+    if (validations.every(Boolean)) {
+      // Show success
+      document.getElementById('formFields').style.display = 'none';
+      document.getElementById('submitBtn').style.display = 'none';
+      document.getElementById('appointmentForm').querySelector('.form-title').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('formFields').style.display = 'grid';
+    document.getElementById('submitBtn').style.display = 'flex';
+    document.getElementById('appointmentForm').querySelector('.form-title').style.display = 'block';
+    document.getElementById('formSuccess').style.display = 'none';
+    document.getElementById('formFields').querySelectorAll('input, select, textarea').forEach(el => {
+      el.value = '';
+      el.classList.remove('error');
+    });
+    document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+  }
+
+  // Live validation on blur
+  document.getElementById('nama').addEventListener('blur', () => validateField('nama', 'nama-error', v => v.trim().length >= 3));
+  document.getElementById('hp').addEventListener('blur', () => validateField('hp', 'hp-error', v => v.trim().length >= 9));
+  document.getElementById('email').addEventListener('blur', () => validateField('email', 'email-error', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)));
+
+  // Set min date for date picker
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('tanggal').setAttribute('min', today);
+</script>
+
+</body>
+</html>
